@@ -895,7 +895,7 @@ export default function DevicePortfolio({
               <img
                 src="/images/lockscreen-portrait.png"
                 alt="Arjun Shanmugam"
-                className="h-[80%] max-h-[680px] w-auto object-contain object-bottom pointer-events-none select-none"
+                className="lock__portrait object-contain object-bottom pointer-events-none select-none"
               />
             </div>
 
