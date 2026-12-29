@@ -158,14 +158,18 @@ export default function HalftoneBackground({
     container.addEventListener("mousemove", onMouseMove, { passive: true });
     container.addEventListener("mouseleave", onMouseLeave, { passive: true });
 
-    const renderLoop = () => {
-      if (dirty) {
+    const renderLoop = (now: number) => {
+      const { x: mx, y: my, hover } = mouseRef.current;
+      const shouldAnimateHover = hover && !reducedMotion;
+
+      if (dirty || shouldAnimateHover) {
         dirty = false;
         ctx.clearRect(0, 0, width, height);
         ctx.drawImage(offscreen, 0, 0, width, height);
 
-        const { x: mx, y: my, hover } = mouseRef.current;
-        if (hover && !reducedMotion) {
+        if (shouldAnimateHover) {
+          const time = now * 0.002;
+
           for (let i = 0; i < dots.length; i++) {
             const d = dots[i];
             const dx = d.x - mx;
@@ -176,10 +180,26 @@ export default function HalftoneBackground({
             const distSq = dx * dx + dy * dy;
             if (distSq >= glowRadiusSq) continue;
 
-            const prox = Math.pow(1 - Math.sqrt(distSq) / glowRadius, 1.75);
-            const rx = d.rx + prox * 1.55;
+            const dist = Math.sqrt(distSq);
+            const prox = Math.pow(1 - dist / glowRadius, 1.75);
+            const ripple = Math.sin(dist * 0.055 - time * 3.0);
+            const ambient =
+              Math.sin(d.x * 0.02 + time * 0.9) *
+              Math.cos(d.y * 0.02 - time * 0.7);
+
+            const waveScale = 1 + prox * (ripple * 0.18 + ambient * 0.06);
+            const rx = (d.rx + prox * 1.55) * waveScale;
             const ry = rx / aspectRatio;
-            const alpha = Math.min(0.88, d.alpha + prox * 0.56);
+
+            const shift = prox * ripple * 1.6;
+            const invDist = dist > 0.001 ? 1 / dist : 0;
+            const px = d.x + dx * invDist * shift;
+            const py = d.y + dy * invDist * shift;
+
+            const alpha = Math.min(
+              0.9,
+              Math.max(0.02, d.alpha + prox * (0.54 + ripple * 0.08))
+            );
             const red = (d.r + prox * (243 - d.r)) | 0;
             const green = (d.g + prox * (232 - d.g)) | 0;
             const blue = (d.b + prox * (255 - d.b)) | 0;
@@ -188,7 +208,7 @@ export default function HalftoneBackground({
               3
             )})`;
             ctx.beginPath();
-            ctx.ellipse(d.x, d.y, rx, ry, grainAngle, 0, Math.PI * 2);
+            ctx.ellipse(px, py, rx, ry, grainAngle, 0, Math.PI * 2);
             ctx.fill();
           }
         }
