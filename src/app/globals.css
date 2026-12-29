@@ -2854,6 +2854,7 @@ html:not([data-mode="pad"]) .island.phone-only {
 }
 
 html:not([data-mode="pad"]) .sb {
+  order: -1;
   position: relative;
   top: auto;
   left: auto;
@@ -3093,6 +3094,7 @@ html:not([data-mode="pad"]) .dock__btn {
   }
 
   .sb {
+    order: -1;
     position: relative;
     top: auto;
     left: auto;
