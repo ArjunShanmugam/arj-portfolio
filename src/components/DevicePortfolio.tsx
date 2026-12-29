@@ -5,6 +5,7 @@ import { animate, spring } from "motion";
 import {
   ALL_WINDOWS,
   AppId,
+  NOBLQ_EXPERIENCE,
   PROFILE,
   PROJECT_WINDOWS,
 } from "@/data/portfolio";
@@ -750,7 +751,7 @@ export default function DevicePortfolio({
                 </div>
               </a>
 
-              {/* 6 App Icons (3 x 2 Grid) */}
+              {/* 6 App Icons + Mobile Noblq Icon */}
               {HOME_ICONS(PROJECT_WINDOWS).map((icon, idx) => (
                 <a
                   key={icon.id}
@@ -766,12 +767,30 @@ export default function DevicePortfolio({
                   <AppGlyphIcon
                     bg={icon.iconBg}
                     iconKey={icon.iconKey}
-                    iconSize={34}
+                    iconSize={32}
                     className="icon__img"
                   />
                   <span className="icon__label">{icon.iconLabel}</span>
                 </a>
               ))}
+              <a
+                className="tile icon icon--noblq-mobile"
+                href="#noblq"
+                data-open="noblq"
+                style={{ "--i": 8 } as React.CSSProperties}
+                onClick={(e) => {
+                  e.preventDefault();
+                  void openApp("noblq", e.currentTarget);
+                }}
+              >
+                <AppGlyphIcon
+                  bg={NOBLQ_EXPERIENCE.iconBg}
+                  iconKey={NOBLQ_EXPERIENCE.iconKey}
+                  iconSize={32}
+                  className="icon__img"
+                />
+                <span className="icon__label">{NOBLQ_EXPERIENCE.iconLabel}</span>
+              </a>
             </div>
 
             {/* Dock (3 Socials) */}
