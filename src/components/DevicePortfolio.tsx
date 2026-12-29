@@ -81,7 +81,9 @@ export default function DevicePortfolio({
     kind: string;
   }>({ on: false, title: "", body: "", kind: "" });
 
-  const [clocks, setClocks] = useState(() => formatClocks(PROFILE.timezone));
+  const [clocks, setClocks] = useState<ReturnType<typeof formatClocks> | null>(
+    null
+  );
 
   const screenRef = useRef<HTMLDivElement>(null);
   const lockRef = useRef<HTMLDivElement>(null);
@@ -97,6 +99,7 @@ export default function DevicePortfolio({
   const bannerTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
+    setClocks(formatClocks(PROFILE.timezone));
     const id = window.setInterval(() => {
       setClocks(formatClocks(PROFILE.timezone));
     }, 10000);
@@ -837,7 +840,7 @@ export default function DevicePortfolio({
               )}
               {activeApp === "about" && (
                 <AboutNotesView
-                  noteDate={clocks.noteDate}
+                  noteDate={clocks?.noteDate ?? ""}
                   onClose={() => void closeApp()}
                   onOpenApp={(id) => void openApp(id)}
                 />
@@ -877,8 +880,12 @@ export default function DevicePortfolio({
             />
 
             {/* 2. Clock & Date layer (z-10) */}
-            <p className="lock__date z-10">{clocks.lockDate}</p>
-            <p className="lock__clock z-10">{clocks.time}</p>
+            <p className="lock__date z-10" suppressHydrationWarning>
+              {clocks?.lockDate ?? "\u00A0"}
+            </p>
+            <p className="lock__clock z-10" suppressHydrationWarning>
+              {clocks?.time ?? "\u00A0"}
+            </p>
 
             {/* 3. Portrait layer (z-20) */}
             <div
@@ -1031,8 +1038,12 @@ export default function DevicePortfolio({
           {/* Status Bar */}
           <div className="sb">
             <div className="sb__left" aria-hidden="true">
-              <span className="sb__time">{clocks.time}</span>
-              <span className="sb__date pad-only">{clocks.barDate}</span>
+              <span className="sb__time" suppressHydrationWarning>
+                {clocks?.time ?? "\u00A0"}
+              </span>
+              <span className="sb__date pad-only" suppressHydrationWarning>
+                {clocks?.barDate ?? "\u00A0"}
+              </span>
             </div>
             <div className="sb__right">
               {deviceState === "home" && (
