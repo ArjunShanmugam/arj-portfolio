@@ -507,6 +507,13 @@ export default function DevicePortfolio({
             />
           </div>
 
+          {/* Interactive Halftone Dot-Matrix Layer on Home Screen (z-1, behind z-2 widgets/icons) */}
+          <HalftoneBackground
+            containerRef={screenRef}
+            active={deviceState === "home"}
+            className="z-[1] opacity-65"
+          />
+
           {/* Home Screen */}
           <div ref={homeRef} className={`home ${isArriving ? "is-arriving" : ""}`}>
             <h1 className="sr-only">
@@ -901,8 +908,9 @@ export default function DevicePortfolio({
 
             {/* Interactive Halftone Dot-Matrix Layer (z-5) */}
             <HalftoneBackground
-              containerRef={lockRef}
+              containerRef={screenRef}
               active={deviceState === "locked"}
+              className="z-[5]"
             />
 
             {/* 2. Clock & Date layer (z-10) */}
