@@ -15,6 +15,7 @@ import {
   AppGlyphIcon,
   ProjectWindowView,
 } from "./AppViews";
+import HalftoneBackground from "./HalftoneBackground";
 
 type DeviceState = "locked" | "home" | "app";
 
@@ -896,6 +897,12 @@ export default function DevicePortfolio({
                 backgroundImage:
                   "radial-gradient(circle at 50% 42%, rgba(168, 85, 247, 0.72) 0%, rgba(107, 33, 168, 0.35) 32%, transparent 65%)",
               }}
+            />
+
+            {/* Interactive Halftone Dot-Matrix Layer (z-5) */}
+            <HalftoneBackground
+              containerRef={lockRef}
+              active={deviceState === "locked"}
             />
 
             {/* 2. Clock & Date layer (z-10) */}
