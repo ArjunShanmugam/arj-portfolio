@@ -385,12 +385,12 @@ html:not([data-mode="pad"]) .pad-only {
 
 [data-mode="pad"] .lock__date {
   font-size: 24px;
-  top: 44px;
+  top: 8%;
 }
 
 [data-mode="pad"] .lock__clock {
   font-size: 132px;
-  top: 64px;
+  top: calc(8% + 26px);
 }
 
 .torch {
@@ -2830,9 +2830,21 @@ html:not([data-mode="pad"]) .ipados-window {
 
 /* Lock Portrait (Desktop / Pad default) */
 .lock__portrait {
-  height: 80%;
-  max-height: 680px;
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  bottom: -4%;
+  transform: translateX(-50%);
+  height: 92%;
+  max-height: none;
   width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom center;
+  pointer-events: none;
+  filter: contrast(1.06);
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
 }
 
 [data-mode="pad"] .icon--noblq-mobile {
@@ -2902,21 +2914,26 @@ html:not([data-mode="pad"]) .sb__right {
 }
 
 html:not([data-mode="pad"]) .lock__date {
-  top: calc(env(safe-area-inset-top, 0px) + 56px);
+  top: 7%;
   font-size: 17px;
 }
 
 html:not([data-mode="pad"]) .lock__clock {
-  top: calc(env(safe-area-inset-top, 0px) + 78px);
+  top: calc(7% + 24px);
   font-size: 88px;
   letter-spacing: -2px;
 }
 
 html:not([data-mode="pad"]) .lock__portrait {
-  height: 66%;
+  height: 82%;
   max-height: none;
   width: auto;
-  max-width: 115%;
+  max-width: none;
+  left: 50%;
+  bottom: -2%;
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: bottom center;
 }
 
 html:not([data-mode="pad"]) .lock__feed {
@@ -3084,6 +3101,18 @@ html:not([data-mode="pad"]) .dock__btn {
 }
 
 @media (max-width: 767px) {
+  .lock__portrait {
+    height: 82%;
+    max-height: none;
+    width: auto;
+    max-width: none;
+    left: 50%;
+    bottom: -2%;
+    transform: translateX(-50%);
+    object-fit: contain;
+    object-position: bottom center;
+  }
+
   .screen {
     display: flex;
     flex-direction: column;

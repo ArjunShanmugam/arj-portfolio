@@ -894,7 +894,7 @@ export default function DevicePortfolio({
               style={{
                 backgroundColor: "#000000",
                 backgroundImage:
-                  "radial-gradient(circle at 50% 48%, rgba(139, 92, 246, 0.55) 0%, rgba(88, 28, 135, 0.25) 35%, transparent 65%)",
+                  "radial-gradient(circle at 50% 42%, rgba(168, 85, 247, 0.72) 0%, rgba(107, 33, 168, 0.35) 32%, transparent 65%)",
               }}
             />
 
@@ -907,16 +907,11 @@ export default function DevicePortfolio({
             </p>
 
             {/* 3. Portrait layer (z-20) */}
-            <div
-              className="wp wp--subject z-20 flex items-end justify-center pointer-events-none"
-              aria-hidden="true"
-            >
-              <img
-                src="/images/lockscreen-portrait.png"
-                alt="Arjun Shanmugam"
-                className="lock__portrait object-contain object-bottom pointer-events-none select-none"
-              />
-            </div>
+            <img
+              src="/images/lockscreen-portrait.png"
+              alt="Arjun Shanmugam"
+              className="lock__portrait pointer-events-none select-none"
+            />
 
             <div className="torch z-[25]" aria-hidden="true" />
 
