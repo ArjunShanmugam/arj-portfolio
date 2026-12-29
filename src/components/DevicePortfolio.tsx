@@ -1055,7 +1055,7 @@ export default function DevicePortfolio({
           </div>
 
           {/* Status Bar */}
-          <div className="sb" style={{ zIndex: 50 }}>
+          <div className="sb">
             <div className="sb__left" aria-hidden="true">
               <span className="sb__time" suppressHydrationWarning>
                 {clocks?.time ?? "\u00A0"}
@@ -1064,6 +1064,22 @@ export default function DevicePortfolio({
                 {clocks?.barDate ?? "\u00A0"}
               </span>
             </div>
+
+            {/* Mobile-only compact Dynamic Island pill centered in status bar */}
+            <button
+              type="button"
+              className="mobile-island-pill phone-only"
+              aria-label="Open AgentOS Lite"
+              onClick={() => void openApp("agentos-lite")}
+            >
+              <AppGlyphIcon
+                bg="linear-gradient(135deg, #9b30ff, #5b0fb3)"
+                iconKey="bot"
+                iconSize={13}
+                className="mobile-island-pill__icon"
+              />
+            </button>
+
             <div className="sb__right">
               <svg className="phone-only" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true">
                 <rect y="8" width="3" height="4" rx="1" />
