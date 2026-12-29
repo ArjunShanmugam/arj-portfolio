@@ -2880,7 +2880,7 @@ html:not([data-mode="pad"]) .home {
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding: 64px 16px 112px;
+  padding: 64px 16px calc(120px + env(safe-area-inset-bottom));
 }
 
 html:not([data-mode="pad"]) .home::-webkit-scrollbar {
@@ -2889,6 +2889,9 @@ html:not([data-mode="pad"]) .home::-webkit-scrollbar {
 
 html:not([data-mode="pad"]) .home__grid {
   position: static;
+  top: auto;
+  left: auto;
+  right: auto;
   display: grid;
   width: 100%;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -2966,8 +2969,12 @@ html:not([data-mode="pad"]) .icon__img {
 html:not([data-mode="pad"]) .icon__label {
   position: static;
   margin-left: 0;
-  width: 78px;
-  font-size: 11.5px;
+  width: auto;
+  max-width: none;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+  font-size: 11px;
 }
 
 html:not([data-mode="pad"]) .exp-card {
@@ -3018,5 +3025,48 @@ html:not([data-mode="pad"]) .dock {
 html:not([data-mode="pad"]) .dock__btn {
   width: 54px;
   height: 54px;
+}
+
+@media (max-width: 767px) {
+  .home {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 64px 16px calc(120px + env(safe-area-inset-bottom));
+  }
+
+  .home::-webkit-scrollbar {
+    display: none;
+  }
+
+  .home__grid {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 16px 12px;
+    grid-template-areas:
+      "rings rings rings notes notes notes"
+      "your-app your-app fridgea fridgea fogged fogged"
+      "lights-out lights-out pilottestzone pilottestzone growly growly"
+      "noblq noblq noblq noblq noblq noblq"
+      "stime stime stime stime stime stime";
+  }
+
+  .icon__label {
+    position: static;
+    margin-left: 0;
+    width: auto;
+    max-width: none;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+    font-size: 11px;
+  }
 }
 

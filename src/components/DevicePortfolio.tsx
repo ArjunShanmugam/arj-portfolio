@@ -1036,7 +1036,7 @@ export default function DevicePortfolio({
           </div>
 
           {/* Status Bar */}
-          <div className="sb">
+          <div className="sb" style={{ zIndex: 50 }}>
             <div className="sb__left" aria-hidden="true">
               <span className="sb__time" suppressHydrationWarning>
                 {clocks?.time ?? "\u00A0"}
@@ -1046,28 +1046,17 @@ export default function DevicePortfolio({
               </span>
             </div>
             <div className="sb__right">
-              {deviceState === "home" && (
-                <button
-                  type="button"
-                  onClick={() => void lockScreen()}
-                  title="Lock screen"
-                  aria-label="Lock screen"
-                  className="pointer-events-auto inline-flex items-center justify-center rounded-full p-1 text-white/75 transition-all hover:bg-white/15 hover:text-white active:scale-90"
-                >
-                  <Lock size={12} strokeWidth={2.2} aria-hidden="true" />
-                </button>
-              )}
               <svg className="phone-only" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true">
                 <rect y="8" width="3" height="4" rx="1" />
                 <rect x="5" y="5.5" width="3" height="6.5" rx="1" />
                 <rect x="10" y="3" width="3" height="9" rx="1" />
                 <rect x="15" width="3" height="12" rx="1" />
               </svg>
-              <svg width="16" height="12" viewBox="0 0 16 12">
+              <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true">
                 <path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.2-1.2A11 11 0 0 0 8 .6 11 11 0 0 0 .8 3.5L2 4.7a8.6 8.6 0 0 1 6-2.4Zm0 3.4c1.4 0 2.7.5 3.6 1.4l1.2-1.2A7 7 0 0 0 8 4a7 7 0 0 0-4.8 1.9l1.2 1.2c.9-.9 2.2-1.4 3.6-1.4Zm0 3.3c.6 0 1.1.2 1.5.6L8 11.4 6.5 9.6c.4-.4.9-.6 1.5-.6Z" />
               </svg>
               <span className="sb__pct pad-only">100%</span>
-              <svg width="28" height="13" viewBox="0 0 28 13">
+              <svg width="28" height="13" viewBox="0 0 28 13" aria-hidden="true">
                 <rect
                   x=".5"
                   y=".5"
@@ -1084,6 +1073,17 @@ export default function DevicePortfolio({
                   fillOpacity=".45"
                 />
               </svg>
+              {deviceState === "home" && (
+                <button
+                  type="button"
+                  onClick={() => void lockScreen()}
+                  title="Lock screen"
+                  aria-label="Lock screen"
+                  className="pointer-events-auto relative z-50 inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-full text-white/80 transition-all hover:bg-white/15 hover:text-white active:scale-90"
+                >
+                  <Lock size={13} strokeWidth={2.2} aria-hidden="true" />
+                </button>
+              )}
             </div>
           </div>
 
